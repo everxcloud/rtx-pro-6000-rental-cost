@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Lowest-cost RTX PRO 6000 Blackwell configuration for a job. Prices: everxcloud.ai/pricing.json, 2026-12-22 00:03 UTC."""
+"""Lowest-cost RTX PRO 6000 Blackwell configuration for a job. Prices: everxcloud.ai/pricing.json, 2026-12-22 08:44 UTC."""
 import argparse
 
 CONFIGS = [  # name, GB, on-demand from, interruptible from (None = not offered)
     ("MIG 1g.24gb slice", 24, 0.45, 0.27),
     ("MIG 2g.48gb slice", 48, 0.77, 0.47),
-    ("Whole card (Mkt)", 96, 1.29, 0.79),
+    ("Whole card (Mkt)", 96, 1.77, 1.08),
     ("Whole card (Prem)", 96, 2.38, None),
 ]
 

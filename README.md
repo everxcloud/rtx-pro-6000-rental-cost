@@ -1,13 +1,13 @@
 # RTX PRO 6000 Blackwell rental: whole card or MIG slice? A cost-per-job calculator (December 2026)
 
-**Short answer:** on December 22, 2026, one whole NVIDIA RTX PRO 6000 Blackwell (96 GB) rents from **$1.29 per GPU-hour** on the EverXCloud Marketplace (**$0.79** interruptible) and **$2.38** on EverXCloud Premium. A 48 GB MIG slice of the same card starts at **$0.77/h**, a 24 GB slice at **$0.45/h**. If your model and its KV cache fit in 24 or 48 GB, the slice is the cheaper job; if not, the whole card is.
+**Short answer:** on December 22, 2026, one whole NVIDIA RTX PRO 6000 Blackwell (96 GB) rents from **$1.77 per GPU-hour** on the EverXCloud Marketplace (**$1.08** interruptible) and **$2.38** on EverXCloud Premium. A 48 GB MIG slice of the same card starts at **$0.77/h**, a 24 GB slice at **$0.45/h**. If your model and its KV cache fit in 24 or 48 GB, the slice is the cheaper job; if not, the whole card is.
 
 This repository is a small, dependency-free tool to make that choice with your own numbers: memory you need, hours you expect to run, and whether your job can survive an interruption.
 
 - `prices_2026-12-22.csv`: every RTX PRO 6000 price used below, with the time it was read
 - `rtx_pro_6000_cost.py`: picks the lowest-cost configuration that fits your memory need and prints the cost of your job
 
-Prices are read from the public feed https://everxcloud.ai/pricing.json?utm_source=github&utm_medium=parasite&utm_campaign=ps-rtx-pro-6000-location on 2026-12-22 at 00:03 UTC. Competitor prices were read on their public pricing pages the same night. Prices move; rerun the script with fresh numbers before you budget a long job.
+Prices are read from the public feed https://everxcloud.ai/pricing.json?utm_source=github&utm_medium=parasite&utm_campaign=ps-rtx-pro-6000-location on 2026-12-22 at 08:44 UTC (whole-card Marketplace row updated; it read $1.29 at 00:03 UTC). Competitor prices were read on their public pricing pages the night before (Nebius re-read 22/12 08:55 UTC, unchanged). Prices move; rerun the script with fresh numbers before you budget a long job.
 
 ## Why this card is worth a look
 
@@ -17,15 +17,15 @@ Prices are read from the public feed https://everxcloud.ai/pricing.json?utm_sour
 | Memory bandwidth | 1,792 GB/s | 3,350 GB/s |
 | FP4 / FP8 | yes / yes | no / yes |
 | NVLink | no (PCIe) | yes |
-| Lowest on-demand price we read, 22/12/2026 | $1.29/h (EverXCloud Marketplace) | $4.24/h (EverXCloud Premium) |
+| Lowest on-demand price we read, 22/12/2026 | $1.77/h (EverXCloud Marketplace) | $4.24/h (EverXCloud Premium) |
 
-More memory than an H100, about half the bandwidth, a third of the hourly price. That makes it a strong card for memory-bound single-GPU work (a quantized 70B model, a 32B model in FP8, diffusion and video models, fine-tuning with LoRA) and a weak one for multi-GPU training that needs NVLink.
+More memory than an H100, about half the bandwidth, less than half the hourly price. That makes it a strong card for memory-bound single-GPU work (a quantized 70B model, a 32B model in FP8, diffusion and video models, fine-tuning with LoRA) and a weak one for multi-GPU training that needs NVLink.
 
 ## The prices, side by side (USD per GPU-hour, read 22/12/2026)
 
 | Configuration | Memory | vCPU / RAM | On-demand from | Interruptible from |
 |---|---|---|---|---|
-| Whole card, Marketplace (Singapore) | 96 GB | 28 / 56 GB | $1.29 (listings up to $1.77) | $0.79 |
+| Whole card, Marketplace (Singapore) | 96 GB | 28 / 56 GB | $1.77 | $1.08 |
 | Whole card, Premium (location on request) | 96 GB | provider-defined | $2.38 | n/a |
 | MIG 2g.48gb slice, Marketplace | 48 GB | 14 / 28 GB | $0.77 (up to $1.06) | $0.47 |
 | MIG 1g.24gb slice, Marketplace | 24 GB | 7 / 14 GB | $0.45 (up to $0.62) | $0.27 |
@@ -55,12 +55,12 @@ Example output for a 40 GB need over 120 hours:
 Need 40 GB for 120 h, on-demand
   MIG 1g.24gb slice   24 GB  does not fit
   MIG 2g.48gb slice   48 GB  $0.77/h  -> $   92.40
-  Whole card (Mkt)    96 GB  $1.29/h  -> $  154.80
+  Whole card (Mkt)    96 GB  $1.77/h  -> $  212.40
   Whole card (Prem)   96 GB  $2.38/h  -> $  285.60
 Lowest cost that fits: MIG 2g.48gb slice, $92.40
 ```
 
-The same job on a whole card costs $62.40 more for memory you never use. That gap is the whole point of renting a slice.
+The same job on a whole card costs $120.00 more for memory you never use. That gap is the whole point of renting a slice.
 
 ## Worked examples (on-demand prices of 22/12/2026)
 
@@ -69,7 +69,7 @@ The same job on a whole card costs $62.40 more for memory you never use. That ga
 | Serve Qwen 2.5 7B in BF16, short contexts | ~20 GB | 1g.24gb slice | 720 (one month) | $324.00 |
 | Serve a 32B model in FP8 with 16k context | ~42 GB | 2g.48gb slice | 720 | $554.40 |
 | LoRA fine-tune of a 32B model in 4-bit | ~45 GB | 2g.48gb slice | 40 | $30.80 |
-| Llama 3.3 70B in FP8 (70 GB weights) + KV cache | ~85 GB | whole card | 100 | $129.00 |
+| Llama 3.3 70B in FP8 (70 GB weights) + KV cache | ~85 GB | whole card | 100 | $177.00 |
 | SDXL / Flux image generation batch | ~24-30 GB | 2g.48gb slice | 10 | $7.70 |
 
 Memory figures are estimates for planning, not measurements: measure your own peak with `nvidia-smi --query-gpu=memory.used --format=csv -l 1` during a short test run, then rerun the calculator.
