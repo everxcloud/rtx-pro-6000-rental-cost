@@ -1,0 +1,8 @@
+provider,product,configuration,memory_gb,usd_per_gpu_hour_on_demand_from,usd_per_gpu_hour_on_demand_high,usd_per_gpu_hour_interruptible_from,region,source,retrieved_utc
+EverXCloud,Marketplace,whole card,96,1.29,1.77,0.79,Singapore,https://everxcloud.ai/pricing.json,2026-12-22T00:03Z
+EverXCloud,Premium,whole card,96,2.38,2.38,,location on request,https://everxcloud.ai/pricing.json,2026-12-22T00:03Z
+EverXCloud,Marketplace,MIG 2g.48gb slice,48,0.77,1.06,0.47,Singapore,https://everxcloud.ai/pricing.json,2026-12-22T00:03Z
+EverXCloud,Marketplace,MIG 1g.24gb slice,24,0.45,0.62,0.27,Singapore,https://everxcloud.ai/pricing.json,2026-12-22T00:03Z
+Nebius,On-demand,whole card,96,1.80,1.80,,,https://nebius.com/prices,2026-12-21T23:05Z
+CoreWeave,On-demand,8-GPU node (per GPU),96,5.42,5.42,,,https://www.coreweave.com/pricing,2026-12-21T23:05Z
+RunPod,On-demand,MIG 24 GB,24,0.69,0.69,,,https://www.runpod.io/pricing,2026-12-21T23:05Z
